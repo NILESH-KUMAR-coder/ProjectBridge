@@ -1,0 +1,45 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: projectbridge-backend
+  config:
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:./backend/.env[.properties]
+  datasource:
+    url: ${PB_DB_URL:jdbc:mysql://localhost:3306/projectbridge?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${PB_DB_USERNAME:root}
+    password: ${PB_DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+
+app:
+  jwt:
+    secret: ${PB_JWT_SECRET:ProjectBridgeDevSecretKeyMustBeAtLeast256BitsLongForHS256Signing2026!}
+    expiration-ms: ${PB_JWT_EXPIRATION_MS:86400000}
+  upload:
+    dir: ${UPLOAD_DIR:./uploads}
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+
+springdoc:
+  api-docs:
+    path: /api/v1/api-docs
+  swagger-ui:
+    path: /swagger-ui.html

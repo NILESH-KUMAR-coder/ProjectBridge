@@ -1,0 +1,20 @@
+# Environment & local secrets
+.env
+backend/.env
+*.local
+application-local.yml
+
+# Build & dependencies
+backend/target/
+backend/uploads/
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
